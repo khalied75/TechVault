@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import {
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -9,6 +9,7 @@ import {
 import { appleProvider, auth, googleProvider } from '../firebase/firebase.js'
 
 export default function Login() {
+  const navigate = useNavigate()
   const [mode, setMode] = useState('signin')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -31,6 +32,8 @@ export default function Login() {
         await createUserWithEmailAndPassword(auth, email, password)
         setMessage('Account created successfully.')
       }
+
+      window.setTimeout(() => navigate('/'), 500)
     } catch (firebaseError) {
       setError(firebaseError.message)
     } finally {
@@ -46,6 +49,7 @@ export default function Login() {
     try {
       await signInWithPopup(auth, provider)
       setMessage('Signed in successfully.')
+      window.setTimeout(() => navigate('/'), 500)
     } catch (firebaseError) {
       setError(firebaseError.message)
     } finally {
@@ -176,14 +180,14 @@ export default function Login() {
             onClick={() => handleProviderSignIn(googleProvider)}
             className="rounded-2xl border border-white/10 bg-[#15161b] px-5 py-4 text-lg font-bold text-white transition hover:border-[#2f76ff]/50"
           >
-            🌐 Google
+            Google
           </button>
           <button
             type="button"
             onClick={() => handleProviderSignIn(appleProvider)}
             className="rounded-2xl border border-white/10 bg-[#15161b] px-5 py-4 text-lg font-bold text-white transition hover:border-[#2f76ff]/50"
           >
-             Apple
+            Apple
           </button>
         </div>
 

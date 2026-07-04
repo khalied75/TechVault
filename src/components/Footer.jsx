@@ -15,9 +15,11 @@ const columns = [
   },
 ]
 
+const socialItems = ['X', 'IG', 'YT', 'IN']
+
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#07080b]">
+    <footer id="support" className="border-t border-white/10 bg-[#07080b]">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:px-8 lg:grid-cols-[1.2fr_repeat(3,1fr)]">
         <div className="space-y-5">
           <BrandLogo />
@@ -26,10 +28,10 @@ export default function Footer() {
             by experts, delivered to your door.
           </p>
           <div className="flex gap-3 text-white/55">
-            {['𝕏', '◎', '▶', 'in'].map((item) => (
+            {socialItems.map((item) => (
               <span
                 key={item}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 text-sm font-bold"
               >
                 {item}
               </span>
@@ -56,9 +58,15 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 border-t border-white/10 px-6 py-7 text-sm text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>© 2026 TechVault. All rights reserved.</p>
         <div className="flex flex-wrap gap-6">
-          <a href="/" onClick={(event) => event.preventDefault()}>Privacy Policy</a>
-          <a href="/" onClick={(event) => event.preventDefault()}>Terms of Service</a>
-          <a href="/" onClick={(event) => event.preventDefault()}>Cookie Settings</a>
+          <a href="/" onClick={(event) => event.preventDefault()}>
+            Privacy Policy
+          </a>
+          <a href="/" onClick={(event) => event.preventDefault()}>
+            Terms of Service
+          </a>
+          <a href="/" onClick={(event) => event.preventDefault()}>
+            Cookie Settings
+          </a>
         </div>
       </div>
     </footer>

@@ -72,6 +72,68 @@ a {
   animation: scanGlow 5.5s ease-in-out infinite;
 }
 
+.offer-wave::before {
+  content: '';
+  position: absolute;
+  inset: -2.2rem 0 auto 0;
+  height: 4rem;
+  background: #050608;
+  transform: skewY(-1.2deg);
+}
+
+.offer-wave::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2.4rem 0;
+  height: 4.5rem;
+  background: #f3f2f2;
+  transform: skewY(-1.2deg);
+}
+
+.joker-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(87, 0, 22, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 48%, rgba(0, 35, 68, 0.18), transparent 42%);
+}
+
+.joker-card,
+.joker-bubble,
+.joker-image {
+  opacity: 0;
+}
+
+.joker-stage.is-visible .joker-card {
+  animation: jokerEnter 0.8s cubic-bezier(0.2, 0.7, 0, 1) both;
+}
+
+.joker-stage.is-visible .joker-image {
+  animation:
+    jokerPop 0.9s cubic-bezier(0.2, 0.7, 0, 1) both,
+    jokerFloat 5.5s ease-in-out infinite 1s;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 26px 50px rgba(0, 0, 0, 0.45));
+}
+
+.joker-stage.is-visible .joker-bubble {
+  animation: bubblePop 0.7s cubic-bezier(0.2, 0.7, 0, 1) 0.45s both;
+}
+
+.confetti-piece {
+  position: absolute;
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+  opacity: 0;
+}
+
+.joker-stage.is-bursting .confetti-piece {
+  animation: confettiBurst 1.25s cubic-bezier(0.18, 0.7, 0.18, 1) forwards;
+}
+
 .featured-slope {
   position: absolute;
   left: 0;
@@ -82,6 +144,15 @@ a {
   transform: skewY(-1.25deg);
   transform-origin: left center;
   border-bottom: 1px solid rgba(10, 13, 20, 0.16);
+}
+
+.reviews-stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4.2rem;
+  background: linear-gradient(90deg, #2d73e2, #3d8aff);
+  transform: skewY(-1.2deg) translateY(2rem);
 }
 
 .reveal-block {
@@ -122,13 +193,95 @@ a {
   }
 }
 
+@keyframes jokerEnter {
+  from {
+    transform: translate3d(0, 22px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes jokerPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.68) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes jokerFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1deg);
+  }
+}
+
+@keyframes bubblePop {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 10px, 0) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.5) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1) rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .reviews-track {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .joker-bubble {
+    right: 50%;
+    top: -1rem;
+    transform: translateX(50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-image,
-  .hero-glow {
-    animation: none;
+  .hero-glow,
+  .joker-card,
+  .joker-image,
+  .joker-bubble,
+  .confetti-piece {
+    animation: none !important;
   }
 
-  .reveal-block {
+  .reveal-block,
+  .joker-card,
+  .joker-bubble,
+  .joker-image {
     opacity: 1;
     transform: none;
     filter: none;
