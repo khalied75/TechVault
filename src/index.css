@@ -146,6 +146,13 @@ a {
   border-bottom: 1px solid rgba(10, 13, 20, 0.16);
 }
 
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .reviews-stage::after {
   content: '';
   position: absolute;

@@ -46,22 +46,18 @@ const helpCards = [
 
 function FaqItem({ item, open, onToggle }) {
   return (
-    <div className="border-b border-black/10 py-6">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full items-start justify-between gap-4 text-left"
-      >
-        <span className="text-lg font-bold text-[#0c1222]">{item.question}</span>
+    <div className="border-b border-white/10 py-6">
+      <button type="button" onClick={onToggle} className="flex w-full items-start justify-between gap-4 text-left">
+        <span className="text-lg font-bold text-white">{item.question}</span>
         <span className="mt-1 text-xl font-bold text-[#2f76ff]">{open ? '×' : '+'}</span>
       </button>
-      {open ? <p className="mt-5 max-w-3xl text-[1.02rem] leading-8 text-[#6f7788]">{item.answer}</p> : null}
+      {open ? <p className="mt-5 max-w-3xl text-[1.02rem] leading-8 text-white/50">{item.answer}</p> : null}
     </div>
   )
 }
 
 function FieldLabel({ children }) {
-  return <label className="mb-2 block text-sm font-bold tracking-[0.02em] text-[#0c1222]">{children}</label>
+  return <label className="mb-2 block text-sm font-bold tracking-[0.02em] text-white/78">{children}</label>
 }
 
 export default function Support() {
@@ -91,20 +87,20 @@ export default function Support() {
   }
 
   return (
-    <main className="bg-[#f5f5f7] text-[#0c1222]">
-      <section className="mx-auto max-w-6xl px-5 pb-12 pt-20 sm:px-8 lg:pb-14 lg:pt-24">
+    <main className="bg-[#050608] text-white">
+      <section className="mx-auto max-w-6xl px-5 pb-8 pt-20 sm:px-8 lg:pb-10 lg:pt-24">
         <RevealOnScroll className="text-center">
-          <p className="text-sm font-black tracking-[0.34em] text-[#5f6d87]">SUPPORT CENTER</p>
+          <p className="text-sm font-black tracking-[0.34em] text-[#7f98c7]">SUPPORT CENTER</p>
           <h1 className="mt-6 text-balance text-4xl font-black tracking-[-0.05em] sm:text-6xl">
             Frequently Asked Questions
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#6d7586]">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/50">
             Everything you need to know before you buy, plus direct help channels if you still
             want a human answer.
           </p>
         </RevealOnScroll>
 
-        <RevealOnScroll className="mt-16">
+        <RevealOnScroll className="mt-14">
           <div className="mx-auto max-w-3xl">
             {faqItems.map((item, index) => (
               <FaqItem
@@ -116,16 +112,16 @@ export default function Support() {
             ))}
           </div>
 
-          <p className="mt-10 text-center text-[#6f7788]">
+          <p className="mt-10 text-center text-white/45">
             Still have questions? <span className="font-bold text-[#2f76ff]">Contact Support →</span>
           </p>
         </RevealOnScroll>
       </section>
 
-      <section className="bg-[#f5f5f7] pb-20 sm:pb-24">
+      <section className="pb-28 pt-6 sm:pb-32">
         <div className="mx-auto grid max-w-5xl gap-6 px-5 sm:px-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
           <RevealOnScroll>
-            <div className="rounded-[2rem] bg-[#0c1222] p-8 text-white shadow-[0_30px_60px_rgba(12,18,34,0.18)]">
+            <div className="rounded-[2rem] border border-white/10 bg-[#111318] p-8 text-white shadow-[0_30px_60px_rgba(0,0,0,0.24)]">
               <h2 className="text-3xl font-black tracking-[-0.04em]">Talk To Us</h2>
               <p className="mt-4 text-white/62">
                 Need order help, a product recommendation, or a price-match review? Send us a
@@ -134,7 +130,7 @@ export default function Support() {
 
               <div className="mt-8 grid gap-4">
                 {helpCards.map((card) => (
-                  <div key={card.title} className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+                  <div key={card.title} className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-5">
                     <h3 className="text-lg font-bold">{card.title}</h3>
                     <p className="mt-2 text-sm leading-7 text-white/60">{card.body}</p>
                   </div>
@@ -146,11 +142,11 @@ export default function Support() {
           <RevealOnScroll delay={120}>
             <form
               onSubmit={handleSubmit}
-              className="rounded-[2rem] border border-[#d7dce5] bg-white p-7 shadow-[0_24px_60px_rgba(15,23,42,0.06)] sm:p-8"
+              className="rounded-[2rem] border border-white/10 bg-[#111318] p-7 shadow-[0_24px_60px_rgba(0,0,0,0.24)] sm:p-8"
             >
               <div>
-                <h2 className="text-3xl font-black tracking-[-0.04em] text-[#0c1222]">Send A Message</h2>
-                <p className="mt-3 text-[#6f7788]">We usually reply within one business day.</p>
+                <h2 className="text-3xl font-black tracking-[-0.04em] text-white">Send A Message</h2>
+                <p className="mt-3 text-white/48">We usually reply within one business day.</p>
               </div>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -161,7 +157,7 @@ export default function Support() {
                     value={formState.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="h-14 w-full rounded-2xl border border-[#d4d9e1] bg-[#fbfcfe] px-4 text-[#0c1222] outline-none transition placeholder:text-[#98a1b2] focus:border-[#2f76ff] focus:bg-white"
+                    className="h-14 w-full rounded-2xl border border-white/10 bg-[#202226] px-4 text-white outline-none transition placeholder:text-white/35 focus:border-[#2f76ff]"
                     required
                   />
                 </div>
@@ -174,7 +170,7 @@ export default function Support() {
                     value={formState.email}
                     onChange={handleChange}
                     placeholder="Email address"
-                    className="h-14 w-full rounded-2xl border border-[#d4d9e1] bg-[#fbfcfe] px-4 text-[#0c1222] outline-none transition placeholder:text-[#98a1b2] focus:border-[#2f76ff] focus:bg-white"
+                    className="h-14 w-full rounded-2xl border border-white/10 bg-[#202226] px-4 text-white outline-none transition placeholder:text-white/35 focus:border-[#2f76ff]"
                     required
                   />
                 </div>
@@ -186,7 +182,7 @@ export default function Support() {
                     value={formState.topic}
                     onChange={handleChange}
                     placeholder="Order issue, warranty, price match..."
-                    className="h-14 w-full rounded-2xl border border-[#d4d9e1] bg-[#fbfcfe] px-4 text-[#0c1222] outline-none transition placeholder:text-[#98a1b2] focus:border-[#2f76ff] focus:bg-white"
+                    className="h-14 w-full rounded-2xl border border-white/10 bg-[#202226] px-4 text-white outline-none transition placeholder:text-white/35 focus:border-[#2f76ff]"
                     required
                   />
                 </div>
@@ -198,20 +194,20 @@ export default function Support() {
                     value={formState.message}
                     onChange={handleChange}
                     placeholder="Tell us what you need..."
-                    className="min-h-[180px] w-full rounded-2xl border border-[#d4d9e1] bg-[#fbfcfe] px-4 py-4 text-[#0c1222] outline-none transition placeholder:text-[#98a1b2] focus:border-[#2f76ff] focus:bg-white"
+                    className="min-h-[180px] w-full rounded-2xl border border-white/10 bg-[#202226] px-4 py-4 text-white outline-none transition placeholder:text-white/35 focus:border-[#2f76ff]"
                     required
                   />
                 </div>
               </div>
 
               {submitted ? (
-                <div className="mt-5 rounded-2xl border border-[#cfe0ff] bg-[#edf4ff] px-4 py-3 text-sm text-[#2f76ff]">
+                <div className="mt-5 rounded-2xl border border-[#24448f] bg-[#0c1324] px-4 py-3 text-sm text-[#8cb4ff]">
                   Your message is ready. You can connect this form to EmailJS, Firebase, or your backend next.
                 </div>
               ) : null}
 
               <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-[#6f7788]">Support hours: Sun - Thu, 9 AM to 6 PM.</p>
+                <p className="text-sm text-white/42">Support hours: Sun - Thu, 9 AM to 6 PM.</p>
                 <button
                   type="submit"
                   className="rounded-full bg-[#2f76ff] px-7 py-3 text-lg font-bold text-white shadow-[0_18px_40px_rgba(47,118,255,0.28)] transition hover:bg-[#4385ff]"

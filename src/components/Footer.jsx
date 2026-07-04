@@ -24,8 +24,8 @@ export default function Footer() {
         <div className="space-y-5">
           <BrandLogo />
           <p className="max-w-sm text-lg leading-8 text-white/48">
-            Your trusted destination for premium laptops, TVs, and smartphones. Curated
-            by experts, delivered to your door.
+            Your trusted destination for premium laptops, TVs, and smartphones. Curated by
+            experts, delivered to your door.
           </p>
           <div className="flex gap-3 text-white/55">
             {socialItems.map((item) => (

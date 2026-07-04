@@ -2,19 +2,26 @@ import { useEffect, useMemo, useState } from 'react'
 import { NavLink } from 'react-router'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { auth } from '../firebase/firebase.js'
+import { useCart } from '../context/CartContext.jsx'
 import BrandLogo from './BrandLogo.jsx'
 
 const navItems = [
-  { label: 'Products', href: '#products', type: 'anchor' },
+  { label: 'Products', href: '/shop', type: 'route' },
   { label: 'Reviews', href: '/reviews', type: 'route' },
   { label: 'Support', href: '/support', type: 'route' },
 ]
 
-function CartButton() {
+function CartButton({ onDone = () => {} }) {
+  const { itemCount, openCart } = useCart()
+
   return (
     <button
       type="button"
       aria-label="Cart"
+      onClick={() => {
+        openCart()
+        onDone()
+      }}
       className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/85 transition hover:border-[#3b82f6]/50 hover:bg-[#3b82f6]/10"
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -23,7 +30,7 @@ function CartButton() {
         <circle cx="18" cy="19" r="1.5" />
       </svg>
       <span className="absolute right-0 top-0 flex h-5 min-w-5 -translate-y-1/4 translate-x-1/4 items-center justify-center rounded-full bg-[#2f76ff] px-1 text-[11px] font-bold leading-none text-white">
-        0
+        {itemCount}
       </span>
     </button>
   )
@@ -163,7 +170,7 @@ export default function Navbar() {
           ))}
 
           <AuthActions mobile onDone={() => setIsOpen(false)} />
-          <CartButton />
+          <CartButton onDone={() => setIsOpen(false)} />
         </div>
       </div>
     </header>

@@ -117,7 +117,7 @@ function SummerOfferSection() {
         </div>
 
         <Link
-          to="/login"
+          to="/shop"
           className="mt-9 inline-flex items-center rounded-full bg-[#06080c] px-9 py-4 text-lg font-black text-white shadow-[0_20px_45px_rgba(0,0,0,0.28)] transition hover:-translate-y-1 hover:bg-black"
         >
           Shop the Sale Now →
@@ -155,9 +155,7 @@ function JokerSection() {
           observer.unobserve(node)
         }
       },
-      {
-        threshold: 0.28,
-      },
+      { threshold: 0.28 },
     )
 
     observer.observe(node)
@@ -202,14 +200,14 @@ function JokerSection() {
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center text-center">
-        <div className="joker-card relative -translate-y-5 sm:-translate-y-7">
+        <div className="joker-card relative -translate-y-8 sm:-translate-y-10">
           <img src={jokerImage} alt="Playful sale mascot" className="joker-image w-[180px] sm:w-[220px]" />
-          <div className="joker-bubble absolute -right-8 -top-3 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#202022] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+          <div className="joker-bubble absolute -right-8 -top-5 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#202022] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
             Don&apos;t make me squirt! 💦
           </div>
         </div>
 
-        <h2 className="mt-2 text-5xl font-black tracking-[-0.06em] text-white sm:text-7xl">
+        <h2 className="mt-1 text-5xl font-black tracking-[-0.06em] text-white sm:text-7xl">
           Pay <span className="text-[#ff415d]">Now!</span> 🤡
         </h2>
         <p className="mt-5 max-w-lg text-lg text-white/42">
@@ -217,7 +215,7 @@ function JokerSection() {
         </p>
 
         <Link
-          to="/login"
+          to="/shop"
           className="mt-8 inline-flex items-center rounded-full bg-[linear-gradient(90deg,#ff2346,#ff0613)] px-9 py-4 text-xl font-black text-white shadow-[0_18px_45px_rgba(255,16,45,0.45)] transition hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(255,16,45,0.55)]"
         >
           Fine, Take My Money →
@@ -259,7 +257,7 @@ export default function Home() {
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
-                to="/login"
+                to="/shop"
                 className="inline-flex items-center justify-center rounded-full bg-[#2f76ff] px-9 py-5 text-xl font-bold text-white shadow-[0_18px_44px_rgba(47,118,255,0.33)] transition duration-300 hover:-translate-y-1 hover:bg-[#4385ff]"
               >
                 Shop Now →
