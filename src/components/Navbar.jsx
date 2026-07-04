@@ -7,7 +7,7 @@ import BrandLogo from './BrandLogo.jsx'
 const navItems = [
   { label: 'Products', href: '#products', type: 'anchor' },
   { label: 'Reviews', href: '/reviews', type: 'route' },
-  { label: 'Support', href: '#support', type: 'anchor' },
+  { label: 'Support', href: '/support', type: 'route' },
 ]
 
 function CartButton() {

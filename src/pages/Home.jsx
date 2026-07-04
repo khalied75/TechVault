@@ -26,18 +26,18 @@ const betterWay = [
 ]
 
 const confettiPieces = [
-  { left: '4%', top: '22%', color: '#ff7a00', delay: 0, rotate: -24 },
-  { left: '9%', top: '30%', color: '#ff2d55', delay: 110, rotate: 18 },
-  { left: '16%', top: '18%', color: '#3f7dff', delay: 200, rotate: 28 },
-  { left: '22%', top: '27%', color: '#14d3ff', delay: 300, rotate: -10 },
-  { left: '31%', top: '34%', color: '#43c463', delay: 140, rotate: 20 },
-  { left: '40%', top: '20%', color: '#f3be00', delay: 260, rotate: -18 },
-  { left: '61%', top: '20%', color: '#14d3ff', delay: 30, rotate: 16 },
-  { left: '69%', top: '31%', color: '#d548ff', delay: 170, rotate: -26 },
-  { left: '76%', top: '25%', color: '#43c463', delay: 80, rotate: 14 },
-  { left: '84%', top: '34%', color: '#ff2d55', delay: 250, rotate: -12 },
-  { left: '90%', top: '18%', color: '#f3be00', delay: 120, rotate: 30 },
-  { left: '95%', top: '28%', color: '#3f7dff', delay: 210, rotate: -8 },
+  { left: '4%', top: '20%', color: '#ff7a00', delay: 0, rotate: -24 },
+  { left: '9%', top: '28%', color: '#ff2d55', delay: 110, rotate: 18 },
+  { left: '16%', top: '16%', color: '#3f7dff', delay: 200, rotate: 28 },
+  { left: '22%', top: '25%', color: '#14d3ff', delay: 300, rotate: -10 },
+  { left: '31%', top: '32%', color: '#43c463', delay: 140, rotate: 20 },
+  { left: '40%', top: '18%', color: '#f3be00', delay: 260, rotate: -18 },
+  { left: '61%', top: '18%', color: '#14d3ff', delay: 30, rotate: 16 },
+  { left: '69%', top: '29%', color: '#d548ff', delay: 170, rotate: -26 },
+  { left: '76%', top: '23%', color: '#43c463', delay: 80, rotate: 14 },
+  { left: '84%', top: '32%', color: '#ff2d55', delay: 250, rotate: -12 },
+  { left: '90%', top: '16%', color: '#f3be00', delay: 120, rotate: 30 },
+  { left: '95%', top: '26%', color: '#3f7dff', delay: 210, rotate: -8 },
 ]
 
 function FeatureList({ title, accent, items, dark }) {
@@ -202,14 +202,14 @@ function JokerSection() {
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center text-center">
-        <div className="joker-card relative">
+        <div className="joker-card relative -translate-y-5 sm:-translate-y-7">
           <img src={jokerImage} alt="Playful sale mascot" className="joker-image w-[180px] sm:w-[220px]" />
-          <div className="joker-bubble absolute -right-10 top-0 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#202022] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+          <div className="joker-bubble absolute -right-8 -top-3 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#202022] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
             Don&apos;t make me squirt! 💦
           </div>
         </div>
 
-        <h2 className="mt-7 text-5xl font-black tracking-[-0.06em] text-white sm:text-7xl">
+        <h2 className="mt-2 text-5xl font-black tracking-[-0.06em] text-white sm:text-7xl">
           Pay <span className="text-[#ff415d]">Now!</span> 🤡
         </h2>
         <p className="mt-5 max-w-lg text-lg text-white/42">

@@ -3,6 +3,7 @@ import Layout from './Layout.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Reviews from './pages/Reviews.jsx'
+import Support from './pages/Support.jsx'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/reviews" element={<Reviews />} />
+          <Route path="/support" element={<Support />} />
         </Route>
       </Routes>
     </BrowserRouter>
