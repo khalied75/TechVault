@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import RevealOnScroll from '../components/RevealOnScroll.jsx'
-import { useCart } from '../context/CartContext.jsx'
+import { useCart } from '../context/useCart.jsx'
 import { products } from '../data/products.js'
 
 function formatPrice(value) {

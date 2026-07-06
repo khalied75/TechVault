@@ -1,21 +1,5 @@
+import { footerColumns, footerSocialItems } from '../data/footerData.js'
 import BrandLogo from './BrandLogo.jsx'
-
-const columns = [
-  {
-    title: 'PRODUCTS',
-    items: ['Laptops', 'TVs', 'Smartphones', 'Accessories', 'Deals'],
-  },
-  {
-    title: 'SUPPORT',
-    items: ['Help Center', 'Track Order', 'Returns', 'Warranty', 'Contact Us'],
-  },
-  {
-    title: 'COMPANY',
-    items: ['About Us', 'Careers', 'Press', 'Blog', 'Affiliates'],
-  },
-]
-
-const socialItems = ['X', 'IG', 'YT', 'IN']
 
 export default function Footer() {
   return (
@@ -28,7 +12,7 @@ export default function Footer() {
             experts, delivered to your door.
           </p>
           <div className="flex gap-3 text-white/55">
-            {socialItems.map((item) => (
+            {footerSocialItems.map((item) => (
               <span
                 key={item}
                 className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 text-sm font-bold"
@@ -39,7 +23,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {columns.map((column) => (
+        {footerColumns.map((column) => (
           <div key={column.title}>
             <h3 className="text-sm font-black tracking-[0.24em] text-white">{column.title}</h3>
             <ul className="mt-6 space-y-4 text-white/45">

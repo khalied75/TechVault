@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth } from '../firebase/firebase.js'
-import { useCart } from '../context/CartContext.jsx'
+import { useCart } from '../context/useCart.jsx'
 
 const initialForm = {
   cardName: '',

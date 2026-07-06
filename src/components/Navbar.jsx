@@ -2,14 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { NavLink } from 'react-router'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { auth } from '../firebase/firebase.js'
-import { useCart } from '../context/CartContext.jsx'
+import { useCart } from '../context/useCart.jsx'
+import { navItems } from '../data/navigationData.js'
 import BrandLogo from './BrandLogo.jsx'
-
-const navItems = [
-  { label: 'Products', href: '/shop', type: 'route' },
-  { label: 'Reviews', href: '/reviews', type: 'route' },
-  { label: 'Support', href: '/support', type: 'route' },
-]
 
 function CartButton({ onDone = () => {} }) {
   const { itemCount, openCart } = useCart()

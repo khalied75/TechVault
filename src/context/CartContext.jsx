@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { getProductById } from '../data/products.js'
+import { CartContext } from './cartContextValue.js'
 
 const STORAGE_KEY = 'techvault-cart'
-const CartContext = createContext(null)
 
 function readInitialItems() {
   if (typeof window === 'undefined') {
@@ -67,7 +67,7 @@ export function CartProvider({ children }) {
     [enrichedItems],
   )
 
-  function addItem(productId) {
+  const addItem = useCallback((productId) => {
     setItems((current) => {
       const existing = current.find((item) => item.productId === productId)
 
@@ -82,9 +82,14 @@ export function CartProvider({ children }) {
 
     setCheckoutSuccess('')
     setIsCartOpen(true)
-  }
+  }, [])
 
-  function updateQuantity(productId, quantity) {
+  const removeItem = useCallback((productId) => {
+    setItems((current) => current.filter((item) => item.productId !== productId))
+  }, [])
+
+  const updateQuantity = useCallback(
+    (productId, quantity) => {
     if (quantity <= 0) {
       removeItem(productId)
       return
@@ -93,43 +98,41 @@ export function CartProvider({ children }) {
     setItems((current) =>
       current.map((item) => (item.productId === productId ? { ...item, quantity } : item)),
     )
-  }
+    },
+    [removeItem],
+  )
 
-  function removeItem(productId) {
-    setItems((current) => current.filter((item) => item.productId !== productId))
-  }
-
-  function clearCart() {
+  const clearCart = useCallback(() => {
     setItems([])
-  }
+  }, [])
 
-  function openCart() {
+  const openCart = useCallback(() => {
     setIsCartOpen(true)
-  }
+  }, [])
 
-  function closeCart() {
+  const closeCart = useCallback(() => {
     setIsCartOpen(false)
-  }
+  }, [])
 
-  function openCheckout() {
+  const openCheckout = useCallback(() => {
     if (!enrichedItems.length) {
       return
     }
 
     setCheckoutSuccess('')
     setIsCheckoutOpen(true)
-  }
+  }, [enrichedItems.length])
 
-  function closeCheckout() {
+  const closeCheckout = useCallback(() => {
     setIsCheckoutOpen(false)
-  }
+  }, [])
 
-  function completeCheckout(customerName) {
+  const completeCheckout = useCallback((customerName) => {
     clearCart()
     setIsCheckoutOpen(false)
     setIsCartOpen(false)
     setCheckoutSuccess(customerName ? `Order placed for ${customerName}.` : 'Order placed successfully.')
-  }
+  }, [clearCart])
 
   const value = useMemo(
     () => ({
@@ -149,18 +152,24 @@ export function CartProvider({ children }) {
       closeCheckout,
       completeCheckout,
     }),
-    [enrichedItems, itemCount, subtotal, isCartOpen, isCheckoutOpen, checkoutSuccess],
+    [
+      enrichedItems,
+      itemCount,
+      subtotal,
+      isCartOpen,
+      isCheckoutOpen,
+      checkoutSuccess,
+      addItem,
+      updateQuantity,
+      removeItem,
+      clearCart,
+      openCart,
+      closeCart,
+      openCheckout,
+      closeCheckout,
+      completeCheckout,
+    ],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
-}
-
-export function useCart() {
-  const value = useContext(CartContext)
-
-  if (!value) {
-    throw new Error('useCart must be used inside CartProvider')
-  }
-
-  return value
 }

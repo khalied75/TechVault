@@ -1,44 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import RevealOnScroll from '../components/RevealOnScroll.jsx'
 import heroImage from '../assets/bgimagehome.png'
 import jokerImage from '../assets/joker.png'
-
-const stats = [
-  { value: '120K+', label: 'Happy Customers' },
-  { value: '4.8', label: 'Trustpilot Rating', prefix: '★★★★★' },
-  { value: '50K+', label: 'Google Reviews' },
-  { value: '98%', label: 'Repeat Buyers' },
-]
-
-const oldWay = [
-  'Overpaying at big-box retailers with inflated prices and hidden fees',
-  'Confusing specs with no real side-by-side comparisons that actually help',
-  'Slow shipping and painful returns that waste your time and patience',
-  'Outdated models buried in search results alongside discontinued products',
-]
-
-const betterWay = [
-  'Price-match guarantee with deals updated daily so you never overpay again',
-  'AI-powered comparison tool with plain-English summaries anyone can understand',
-  'Free next-day delivery and hassle-free 30-day returns with no questions asked',
-  'Only current-gen products curated by our team of tech experts',
-]
-
-const confettiPieces = [
-  { left: '4%', top: '20%', color: '#ff7a00', delay: 0, rotate: -24 },
-  { left: '9%', top: '28%', color: '#ff2d55', delay: 110, rotate: 18 },
-  { left: '16%', top: '16%', color: '#3f7dff', delay: 200, rotate: 28 },
-  { left: '22%', top: '25%', color: '#14d3ff', delay: 300, rotate: -10 },
-  { left: '31%', top: '32%', color: '#43c463', delay: 140, rotate: 20 },
-  { left: '40%', top: '18%', color: '#f3be00', delay: 260, rotate: -18 },
-  { left: '61%', top: '18%', color: '#14d3ff', delay: 30, rotate: 16 },
-  { left: '69%', top: '29%', color: '#d548ff', delay: 170, rotate: -26 },
-  { left: '76%', top: '23%', color: '#43c463', delay: 80, rotate: 14 },
-  { left: '84%', top: '32%', color: '#ff2d55', delay: 250, rotate: -12 },
-  { left: '90%', top: '16%', color: '#f3be00', delay: 120, rotate: 30 },
-  { left: '95%', top: '26%', color: '#3f7dff', delay: 210, rotate: -8 },
-]
+import RevealOnScroll from '../components/RevealOnScroll.jsx'
+import {
+  betterWayItems,
+  homeStats,
+  jokerConfettiPieces,
+  oldWayItems,
+} from '../data/homeData.js'
 
 function FeatureList({ title, accent, items, dark }) {
   return (
@@ -184,7 +154,7 @@ function JokerSection() {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(38,0,10,0.55),rgba(0,9,22,0.72))]" />
 
       <div className="pointer-events-none absolute inset-0">
-        {confettiPieces.map((piece, index) => (
+        {jokerConfettiPieces.map((piece, index) => (
           <span
             key={`${piece.left}-${index}`}
             className="confetti-piece"
@@ -313,7 +283,7 @@ export default function Home() {
 
           <div className="mx-auto mt-10 max-w-3xl border-t border-black/10 pt-10">
             <div className="grid gap-8 sm:grid-cols-4">
-              {stats.map((item) => (
+              {homeStats.map((item) => (
                 <div key={item.label}>
                   {item.prefix ? <div className="text-xl text-[#ffb400]">{item.prefix}</div> : null}
                   <div className="text-5xl font-black tracking-[-0.06em]">{item.value}</div>
@@ -343,10 +313,15 @@ export default function Home() {
 
           <div className="mt-16 grid gap-6 lg:grid-cols-2">
             <RevealOnScroll delay={120}>
-              <FeatureList title="× THE OLD WAY" accent="text-[#ff465d]" items={oldWay} />
+              <FeatureList title="× THE OLD WAY" accent="text-[#ff465d]" items={oldWayItems} />
             </RevealOnScroll>
             <RevealOnScroll delay={220}>
-              <FeatureList title="✓ THE BETTER WAY" accent="text-[#3f7dff]" items={betterWay} dark />
+              <FeatureList
+                title="✓ THE BETTER WAY"
+                accent="text-[#3f7dff]"
+                items={betterWayItems}
+                dark
+              />
             </RevealOnScroll>
           </div>
 

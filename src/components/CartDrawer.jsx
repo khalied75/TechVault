@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { useCart } from '../context/CartContext.jsx'
+import { useCart } from '../context/useCart.jsx'
 
 function formatPrice(value) {
   return new Intl.NumberFormat('en-US', {
